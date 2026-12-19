@@ -1,3 +1,3 @@
 // The entry itself: one line, the worst advice I ever actually followed.
 export const sentence =
-  "'Just put it on the card, future you will figure it out.' Future me figured it out. Present me is avoiding future me.";
+  "'Just send it, worst case they screenshot it.' They screenshotted it. It is pinned in a group chat I'm not in.";

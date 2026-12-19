@@ -2,6 +2,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import assert from "node:assert/strict";
 import { sentence } from "./sentence.ts";
 
 export const MAX_CHARS = 199;
@@ -23,6 +24,8 @@ export function validate(text: string): string {
 export async function main(): Promise<void> {
   const target = resolve(process.env.MAKEFUN_OUTPUT ?? "/output/entry.txt");
   const entry = validate(sentence);
+  assert.ok(!/\s$/.test(entry), "entry must not end with trailing whitespace");
+  assert.ok(entry.length >= 1 && entry.length <= MAX_CHARS, "entry must be 1-199 characters");
   await mkdir(dirname(target), { recursive: true });
   await writeFile(target, `${entry}\n`, "utf8");
   console.log(entry.length);
